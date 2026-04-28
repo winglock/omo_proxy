@@ -1,0 +1,32 @@
+# Per-install state (contains cache identity, regenerated on first run)
+proxy-state.json
+
+# Runtime logs
+proxy.log
+proxy.log.*
+
+# Backups
+*.bak
+*.bak.*
+proxy.js.bak.*
+
+# Compiled Go binary
+cc-proxy
+cc-proxy.exe
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Node
+node_modules/
+
+# Credentials — should never be in this repo, but defense in depth
+.credentials.json
+*credentials*.json
+.env
+.env.*

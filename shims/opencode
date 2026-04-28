@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# opencode shim for Git Bash / WSL-like shells.
+# Transparently starts the Claude OAuth proxy if not running,
+# exports ANTHROPIC_BASE_URL/API_KEY, then execs the real opencode.
+#
+# Override the proxy script path via env: OMO_PROXY_SCRIPT="C:\path\to\proxy.js"
+
+set -e
+
+SHIM_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROXY_HELPER_WIN="$(cygpath -w "$SHIM_DIR/ensure-claude-proxy.ps1" 2>/dev/null || echo "$SHIM_DIR/ensure-claude-proxy.ps1")"
+PROXY_URL="http://127.0.0.1:34156"
+REAL_OPENCODE="${REAL_OPENCODE:-$APPDATA/npm/opencode}"
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$PROXY_HELPER_WIN"
+
+export ANTHROPIC_BASE_URL="$PROXY_URL/v1"
+export ANTHROPIC_API_KEY="proxy-placeholder"
+exec "$REAL_OPENCODE" "$@"
